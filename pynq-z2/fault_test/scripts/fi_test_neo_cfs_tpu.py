@@ -14,14 +14,14 @@ LL_FILE = "/home/a_akif/tesi/neo_tpu_pynq2/neo_tpu_pynq2.runs/impl_1/neo_tpu_pyn
 EBD_FILE = "/home/a_akif/tesi/neo_tpu_pynq2/neo_tpu_pynq2.runs/impl_1/neo_tpu_pynq_wrapper.ebd" 
 
 # TODO: Validate UART port using sudo dmesg -w | grep tty or ls -l /dev/serial/by-id/
-UART_PORT = "/dev/ttyUSB10"
+UART_PORT = "/dev/ttyUSB8"
 BAUD_RATE = 921600
 TIMEOUT_SEC = 5 # Wait for UART response
 PROGRAM_FPGA_TCL = "program_fpga.tcl"    
 
 # --- Campaign Phase & Pipeline Configuration ---
-CAMPAIGN_PHASE = 2
-LL_TARG_NODE = "neorv32_cfs_inst" 
+CAMPAIGN_PHASE = 1
+LL_TARG_NODE = "neo_tpu_pynq_i" 
 MAX_PHASE1_TARGS = 10000 # Maximum targets of LL_TARG_NODE extracted from .ll corrupted in .bit
 MAX_PHASE2_TARGS = 10000 # Maximum targets of essential bits extracted from .ebd corrupted in .bit
 MAX_PHASE3_TARGS = 10000 # Maximum targets of untested bits corrupted directly in .bit
@@ -130,7 +130,7 @@ def run_pipelined_campaign():
     print(f"[*] Starting Pipelined Campaign: {total_tests} total tests in batches of {BATCH_SIZE}.")
 
     # 5. Open Summary CSV
-    result_path = os.path.join(RESULTS_DIR, f"fi_results_ph{CAMPAIGN_PHASE}_{DESIGN_NAME}_{time.strftime('%y%m%d')}.csv"),
+    result_path = os.path.join(RESULTS_DIR, f"fi_results_ph{CAMPAIGN_PHASE}_{DESIGN_NAME}_{time.strftime('%y%m%d')}.csv")
     with open(result_path, 'w', newline='') as csvfile:
         writer = csv.writer(csvfile)
         writer.writerow([
