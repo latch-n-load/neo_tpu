@@ -1,5 +1,3 @@
-# TODO CHECK IF PHASE 2 AND PHASE 3 RUN PROPERLY.
-
 import serial
 import time
 import csv

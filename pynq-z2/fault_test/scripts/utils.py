@@ -280,8 +280,9 @@ def read_uart_hex(ser, fv_regex, timeout_sec, golden_fv=None):
         golden_cmp = golden_fv.lower()
         if fv == golden_cmp:
             return fv, "Matches Golden FV"
-        elif fv == "0"*32 and golden_cmp != "0"*32:
-            return fv, "False Perfect FV"
+        # Removed False Prefect FV for standardization with neo_extbus_tpu
+        # elif fv == "0"*32 and golden_cmp != "0"*32:
+        #     return fv, "False Perfect FV"
         else:
             return fv, "One or more faults"
             
