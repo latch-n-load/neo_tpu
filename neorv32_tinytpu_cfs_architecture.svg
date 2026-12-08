@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="150.2mm" viewBox="0 0 980 920">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arrow-ctrl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arrow-irq" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="980" height="920" fill="#FFFFFF"/>
+
+<g id="title_block">
+  <text x="490.0" y="33" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="19.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Tightly Coupled NEORV32–TinyTPU Architecture (CFS Integration)</text>
+</g>
+<g id="external_pl_blocks">
+  <rect x="26" y="60" width="338" height="56" rx="6" ry="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="195" y="83" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">External Dataset BRAM</text>
+  <text x="195" y="102" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">100 MNIST Images + Labels</text>
+  <rect x="386" y="60" width="266" height="56" rx="6" ry="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="519" y="93" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Clocking &amp; Reset Subsystem</text>
+  <rect x="674" y="60" width="280" height="56" rx="6" ry="6" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <text x="814" y="93" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Board UART and Status LED</text>
+</g>
+<g id="neorv32_soc_container">
+  <rect x="26" y="144" width="928" height="728" rx="10" ry="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.0"/>
+  <text x="42" y="168" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0F172A" text-anchor="start">NEORV32 RISC-V SoC (neorv32_vivado_ip_0)</text>
+  <rect x="840" y="152" width="96" height="22" rx="4" ry="4" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <text x="888.0" y="166.78" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">VHDL SoC</text>
+</g>
+<g id="external_connections">
+  <polyline points="118,116 118,204" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <polyline points="519,116 519,144" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <polyline points="895,204 895,116" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+</g>
+<g id="host_subsystems">
+  <rect x="44" y="204" width="150" height="92" rx="6" ry="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+  <text x="119" y="232" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">DMA Controller</text>
+  <text x="119" y="252" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">Autonomous Fetch</text>
+  <text x="119" y="272" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#7C3AED" text-anchor="middle">FIRQ10 on Complete</text>
+  <rect x="208" y="204" width="224" height="92" rx="6" ry="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.6"/>
+  <text x="320" y="222" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#065F46" text-anchor="middle">Ping-Pong DMEM</text>
+  <rect x="216" y="231" width="100" height="57" rx="4" ry="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.2"/>
+  <text x="266" y="248" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#047857" text-anchor="middle">Buffer A</text>
+  <text x="266" y="263" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#334155" text-anchor="middle">CPU Active</text>
+  <text x="266" y="277" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" font-weight="normal" fill="#475569" text-anchor="middle">(Image N)</text>
+  <rect x="324" y="231" width="100" height="57" rx="4" ry="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.2"/>
+  <text x="374" y="248" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#047857" text-anchor="middle">Buffer B</text>
+  <text x="374" y="263" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#334155" text-anchor="middle">DMA Prefetch</text>
+  <text x="374" y="277" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" font-weight="normal" fill="#475569" text-anchor="middle">(Image N+1)</text>
+  <polyline points="316,260 324,260" fill="none" stroke="#047857" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+  <rect x="448" y="204" width="178" height="92" rx="6" ry="6" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="537" y="241" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#1E3A8A" text-anchor="middle">NEORV32 CPU</text>
+  <text x="537" y="263" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#1E293B" text-anchor="middle">32-bit RV32I Core</text>
+  <rect x="642" y="204" width="92" height="92" rx="6" ry="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="688" y="234" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">IMEM</text>
+  <text x="688" y="254" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">Bare-Metal</text>
+  <text x="688" y="270" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle">Firmware</text>
+  <rect x="748" y="204" width="92" height="92" rx="6" ry="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="794" y="255" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">CLINT</text>
+  <rect x="854" y="204" width="82" height="92" rx="6" ry="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.5"/>
+  <text x="895" y="242" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">UART0</text>
+  <text x="895" y="262" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">&amp; GPIO0</text>
+</g>
+<g id="internal_bus">
+  <rect x="44" y="318" width="892" height="30" rx="5" ry="5" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="490" y="337.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NEORV32 Internal Bus Gateway &amp; I/O Switch</text>
+  <polyline points="119,296 119,318" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <polyline points="320,296 320,318" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <polyline points="520,296 520,318" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <polyline points="688,296 688,318" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <polyline points="794,296 794,318" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <polyline points="895,296 895,318" fill="none" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <polyline points="152,204 152,187 500,187 500,204" fill="none" stroke="#7C3AED" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arrow-irq)"/>
+  <rect x="264.0" y="179.5" width="124" height="15" rx="3.5" ry="3.5" fill="#F8FAFC" stroke="#DDD6FE" stroke-width="0.85"/>
+  <text x="326" y="190.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#6D28D9" text-anchor="middle">FIRQ10 (DMA Done)</text>
+</g>
+<g id="cfs_vhdl_wrapper">
+  <rect x="44" y="376" width="892" height="480" rx="9" ry="9" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.0"/>
+  <text x="60" y="400" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="bold" fill="#1E3A8A" text-anchor="start">Custom Functions Subsystem</text>
+  <rect x="812" y="384" width="110" height="22" rx="4" ry="4" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <text x="867.0" y="398.675" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">VHDL Wrapper</text>
+  <polyline points="245,348 245,414" fill="none" stroke="#1E293B" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+  <rect x="194.5" y="354.0" width="101" height="16" rx="3.5" ry="3.5" fill="#F8FAFC" stroke="#93C5FD" stroke-width="0.85"/>
+  <text x="245" y="365.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Register Access</text>
+  <polyline points="710,348 710,414" fill="none" stroke="#1E293B" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <rect x="670.5" y="354.0" width="79" height="16" rx="3.5" ry="3.5" fill="#F8FAFC" stroke="#93C5FD" stroke-width="0.85"/>
+  <text x="710" y="365.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Input Pixels</text>
+  <polyline points="418,414 418,362 578,362 578,296" fill="none" stroke="#F8FAFC" stroke-width="5.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="418,414 418,362 578,362 578,296" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arrow-irq)"/>
+  <rect x="442.5" y="354.0" width="115" height="16" rx="3.5" ry="3.5" fill="#F8FAFC" stroke="#C4B5FD" stroke-width="0.85"/>
+  <text x="500" y="365.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#6D28D9" text-anchor="middle">FIRQ1 (Done / Err)</text>
+  <rect x="64" y="414" width="400" height="86" rx="6" ry="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="264" y="433" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Memory-Mapped Control &amp; Status Registers</text>
+  <rect x="72" y="443" width="92" height="46" rx="4" ry="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+  <text x="118.0" y="469.325" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">CTRL (0x00)</text>
+  <rect x="170" y="443" width="98" height="46" rx="4" ry="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+  <text x="219.0" y="469.325" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">STATUS (0x04)</text>
+  <rect x="274" y="443" width="90" height="46" rx="4" ry="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+  <text x="319.0" y="469.325" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">RESULT (0x08)</text>
+  <rect x="370" y="443" width="86" height="46" rx="4" ry="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+  <text x="413.0" y="469.08" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="8.8" font-weight="bold" fill="#1E3A8A" text-anchor="middle">VERSION (0x0C)</text>
+  <rect x="484" y="414" width="432" height="86" rx="6" ry="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="700" y="433" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">784-Pixel Image Frame Buffer (0x100)</text>
+  <rect x="496" y="443" width="196" height="46" rx="4" ry="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+  <text x="594" y="469.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Frame Bits[783:0]</text>
+  <rect x="704" y="443" width="200" height="46" rx="4" ry="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+  <text x="804" y="469.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Validity &amp; Guard</text>
+</g>
+<g id="mnist_classifier_verilog">
+  <rect x="64" y="538" width="852" height="304" rx="8" ry="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2.0"/>
+  <text x="80" y="560" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#92400E" text-anchor="start">MNIST Classifier Core</text>
+  <rect x="790" y="545" width="114" height="21" rx="4" ry="4" fill="#B45309" stroke="none" stroke-width="0"/>
+  <text x="847.0" y="559.175" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Verilog Wrapper</text>
+  <rect x="82" y="576" width="206" height="102" rx="6" ry="6" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="185" y="608" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#9F1239" text-anchor="middle">MNIST FSM Controller</text>
+  <text x="185" y="635" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">Layer 1: 64 Neurons</text>
+  <text x="185" y="650" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">Layer 2: 10 Neurons</text>
+  <rect x="82" y="702" width="206" height="108" rx="6" ry="6" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.6"/>
+  <text x="185" y="723" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#5B21B6" text-anchor="middle">Model Parameter Memory</text>
+  <rect x="93" y="734" width="184" height="32" rx="4" ry="4" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.1"/>
+  <text x="185" y="753.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4C1D95" text-anchor="middle">Weights Memory (W1, W2)</text>
+  <rect x="93" y="772" width="184" height="30" rx="4" ry="4" fill="#FFFFFF" stroke="#A78BFA" stroke-width="1.1"/>
+  <text x="185" y="790.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#4C1D95" text-anchor="middle">Biases Memory (B1, B2)</text>
+  <rect x="322" y="576" width="320" height="234" rx="7" ry="7" fill="#EEF2FF" stroke="#4338CA" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <text x="482" y="595" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#312E81" text-anchor="middle">TinyTPU Core (16-bit Q8.8 Fixed-Point)</text>
+  <rect x="338" y="605" width="288" height="60" rx="5" ry="5" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.5"/>
+  <text x="482" y="623" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#312E81" text-anchor="middle">Unified Buffer (UB)</text>
+  <text x="482" y="639" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle">Dual-Port Scratchpad</text>
+  <text x="482" y="654" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="normal" fill="#475569" text-anchor="middle">Input &amp; Weight Staggering FIFOs</text>
+  <rect x="338" y="684" width="178" height="114" rx="5" ry="5" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.6"/>
+  <text x="427" y="703" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.2" font-weight="bold" fill="#312E81" text-anchor="middle">2x2 Systolic Array</text>
+  <rect x="354" y="718" width="56" height="28" rx="4" ry="4" fill="#E0E7FF" stroke="#3730A3" stroke-width="1.2"/>
+  <text x="382" y="735.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#1E1B4B" text-anchor="middle">PE00</text>
+  <rect x="442" y="718" width="56" height="28" rx="4" ry="4" fill="#E0E7FF" stroke="#3730A3" stroke-width="1.2"/>
+  <text x="470" y="735.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#1E1B4B" text-anchor="middle">PE01</text>
+  <rect x="354" y="758" width="56" height="28" rx="4" ry="4" fill="#E0E7FF" stroke="#3730A3" stroke-width="1.2"/>
+  <text x="382" y="775.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#1E1B4B" text-anchor="middle">PE10</text>
+  <rect x="442" y="758" width="56" height="28" rx="4" ry="4" fill="#E0E7FF" stroke="#3730A3" stroke-width="1.2"/>
+  <text x="470" y="775.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#1E1B4B" text-anchor="middle">PE11</text>
+  <rect x="534" y="696" width="92" height="92" rx="5" ry="5" fill="#FFFFFF" stroke="#4338CA" stroke-width="1.4"/>
+  <text x="580" y="736" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#312E81" text-anchor="middle">VPU</text>
+  <text x="580" y="755" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#334155" text-anchor="middle">Pass-Through</text>
+  <rect x="678" y="576" width="222" height="62" rx="6" ry="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="789" y="601" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#115E59" text-anchor="middle">Argmax Classifier</text>
+  <text x="789" y="620" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#0F766E" text-anchor="middle">4-bit Prediction</text>
+  <rect x="678" y="656" width="222" height="58" rx="6" ry="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="789" y="675" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#115E59" text-anchor="middle">Intermediate Buffers</text>
+  <text x="789" y="691" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle">Hidden Buffer (64x16b)</text>
+  <text x="789" y="706" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle">Logits Buffer (10x16b)</text>
+  <rect x="678" y="732" width="222" height="78" rx="6" ry="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="789" y="775" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="12.8" font-weight="bold" fill="#115E59" text-anchor="middle">Accumulate, Bias &amp; ReLU</text>
+</g>
+<g id="cfs_internal_arrows">
+  <polyline points="148,500 148,576" fill="none" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arrow-ctrl)"/>
+  <rect x="107.0" y="513.0" width="66" height="14" rx="3.5" ry="3.5" fill="#EFF6FF" stroke="none" stroke-width="0"/>
+  <text x="140" y="523.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#9F1239" text-anchor="middle">start / rst</text>
+  <polyline points="216,576 216,500" fill="none" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arrow-ctrl)"/>
+  <rect x="191.0" y="513.0" width="78" height="14" rx="3.5" ry="3.5" fill="#EFF6FF" stroke="none" stroke-width="0"/>
+  <text x="230" y="523.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#9F1239" text-anchor="middle">busy / done</text>
+  <polyline points="545,500 545,605" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <polyline points="748,576 748,525 313,525 313,500" fill="none" stroke="#EFF6FF" stroke-width="5.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="748,576 748,525 313,525 313,500" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+  <rect x="391.0" y="508.0" width="70" height="14" rx="3.5" ry="3.5" fill="#EFF6FF" stroke="none" stroke-width="0"/>
+  <text x="426" y="518.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#0F766E" text-anchor="middle">Prediction</text>
+  <rect x="547.5" y="508.0" width="71" height="14" rx="3.5" ry="3.5" fill="#EFF6FF" stroke="none" stroke-width="0"/>
+  <text x="583" y="518.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1E293B" text-anchor="middle">Read Pixel</text>
+  <polyline points="185,678 185,702" fill="none" stroke="#BE123C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow-ctrl)"/>
+  <polyline points="288,618 338,618" fill="none" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arrow-ctrl)"/>
+  <rect x="289.5" y="598.5" width="31" height="13" rx="3.5" ry="3.5" fill="#FFFBEB" stroke="none" stroke-width="0"/>
+  <text x="305" y="608.4" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.8" font-weight="bold" fill="#9F1239" text-anchor="middle">ctrl</text>
+  <polyline points="288,749 305,749 305,646 338,646" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <rect x="249.0" y="686.0" width="52" height="14" rx="3.5" ry="3.5" fill="#FFFBEB" stroke="none" stroke-width="0"/>
+  <text x="275" y="696.3" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B" text-anchor="middle">W1,W2</text>
+  <polyline points="185,810 185,826 789,826 789,810" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-irq)"/>
+  <rect x="433.0" y="818.5" width="98" height="15" rx="3.5" ry="3.5" fill="#FFFBEB" stroke="none" stroke-width="0"/>
+  <text x="482" y="829.5" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1E293B" text-anchor="middle">Biases (B1, B2)</text>
+  <polyline points="427,665 427,684" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <polyline points="516,742 534,742" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <polyline points="626,771 678,771" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <rect x="618.0" y="749.0" width="68" height="14" rx="3.5" ry="3.5" fill="#FFFBEB" stroke="none" stroke-width="0"/>
+  <text x="652" y="759.3" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B" text-anchor="middle">Part. Sum</text>
+  <polyline points="789,732 789,714" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+  <polyline points="678,674 656,674 656,634 626,634" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+  <polyline points="789,656 789,638" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+</g>
+<g id="legend">
+  <rect x="26" y="882" width="928" height="28" rx="5" ry="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+  <polyline points="50,896 80,896" fill="none" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-dark)"/>
+  <text x="88" y="900" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#1E293B" text-anchor="start">Data / Bus Path</text>
+  <polyline points="205,896 235,896" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+  <text x="243" y="900" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#115E59" text-anchor="start">Post-Processing / Loopback</text>
+  <polyline points="435,896 465,896" fill="none" stroke="#BE123C" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arrow-ctrl)"/>
+  <text x="473" y="900" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#9F1239" text-anchor="start">FSM Control</text>
+  <polyline points="580,896 610,896" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3" marker-end="url(#arrow-irq)"/>
+  <text x="618" y="900" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#5B21B6" text-anchor="start">Interrupts (FIRQ)</text>
+  <rect x="795" y="888" width="16" height="16" rx="3" ry="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="817" y="900" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="start">VHDL</text>
+  <rect x="863" y="888" width="16" height="16" rx="3" ry="3" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="885" y="900" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#92400E" text-anchor="start">Verilog</text>
+</g>
+</svg>
