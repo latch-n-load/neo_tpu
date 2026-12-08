@@ -145,8 +145,7 @@ int main(void) {
   uint32_t label_dma_buf[LABEL_WORD_COUNT] = {0}; // Int. Memory buffer for labels fetched via DMA
   uint8_t true_labels[IMAGE_COUNT] = {0};
   uint8_t predictions[IMAGE_COUNT] = {0};
-  // uint32_t test_crc = 0xffffffff; // Initial CRC
-  
+    
   uint32_t version_value = 0u, status_value = 0u, prediction = 0u;
   uint16_t err_cnt = 0u;
 
@@ -185,34 +184,6 @@ int main(void) {
     }
   }
 
-  /* -------------------------------------------------------------
-   * Interactive Boot and Log Level Selection
-   * ------------------------------------------------------------- */
-  // neorv32_uart0_printf("\n===========================================================\n");
-  // neorv32_uart0_printf(" NEORV32 TinyTPU Pipelined Multi-Image Classification\n");
-  // neorv32_uart0_printf("===========================================================\n\n");
-  
-  // neorv32_uart0_printf("Select Log Level:\n");
-  // neorv32_uart0_printf("0 : LOG_LEVEL_FAULT Fault Vector only\n");
-  // neorv32_uart0_printf("1 : LOG_LEVEL_LOW   Reports \n");
-  // neorv32_uart0_printf("2 : LOG_LEVEL_MID   Progress & Init Info\n");
-  // neorv32_uart0_printf("3 : LOG_LEVEL_HIGH  Verbose Debug\n");
-  // neorv32_uart0_printf("Enter choice (0-3): ");
-
-  // Poll UART until valid input is received
-  // while (1) {
-  //   if (neorv32_uart0_available()) {
-  //     char log_in = neorv32_uart0_getc();
-  //     if (log_in >= '0' && log_in <= '3') {
-  //       log_lvl = (uint8_t)(log_in - '0');
-  //       neorv32_uart0_printf("%c\n\n", log_in); // Echo character to terminal
-  //       break;
-  //     } else {
-  //       neorv32_uart0_printf("\nInvalid input. Enter 0, 1, 2, or 3: ");
-  //     }
-  //   }
-  // }
-
   LOG_LOW("Logging at: %s\n\n", log_lvl_nomi[log_lvl]);
 
   version_value = neorv32_cfs_read_reg(CFS_REG_VERSION);
@@ -233,14 +204,6 @@ int main(void) {
   // DMA labels with busy wait, sequential.
   dma_start_transfer(LABEL_BASE_ADDR, label_dma_buf, LABEL_WORD_COUNT, 1);
   dma_wait_for_done(LABEL_WORD_COUNT * 100u, 0);
-  // #if LOG_LEVEL == LOG_LEVEL_HIGH
-  //   LOG_HIGH("[DEBUG] NEORV32 Internal Memory Buffer for Labels fetched via DMA\n");
-  //   for (uint32_t lbl_wrd_i = 0; lbl_wrd_i < LABEL_WORD_COUNT; lbl_wrd_i++) {
-  //       LOG_HIGH("[DEBUG] label_dma_buf[%u] 0x%x\n", lbl_wrd_i, label_dma_buf[lbl_wrd_i]);
-  //   }
-  //   LOG_HIGH("[DEBUG] Staring labels unpacking from src-label_dma_buf 0x%x to dest-true_labels 0x%x\n",
-  //     (uint32_t)&label_dma_buf, (uint32_t)&true_labels);
-  // #endif
 
   unpack_labels(label_dma_buf, true_labels);
 
@@ -287,11 +250,6 @@ int main(void) {
         LOG_MID("Image %u: Prediction=%u, Label=%u, Status=0x%x\n",
                 prev_idx, prediction, true_labels[prev_idx], status_value);
         
-        // Update test crc
-        // test_crc = crc32_update_word(test_crc, status_value); 
-        // test_crc = crc32_update_word(test_crc, prediction);
-        // LOG_MID("Image %u: Post Infer CRC = %x\n", prev_idx, test_crc);
-                
         predictions[prev_idx] = (uint8_t)prediction;
         if (prediction != true_labels[prev_idx]) {
           LOG_MID("[ERROR] Mismatch for image %u.\n\n", prev_idx);
@@ -325,11 +283,6 @@ int main(void) {
   LOG_MID("Image %u: Prediction=%u, Label=%u, Status=0x%x\n",
           IMAGE_COUNT - 1, prediction, true_labels[IMAGE_COUNT - 1], status_value);
 
-  // Update test_crc
-  // test_crc = crc32_update_word(test_crc, status_value); 
-  // test_crc = crc32_update_word(test_crc, prediction);
-  // LOG_MID("Image %u: Post Infer CRC = %x\n", IMAGE_COUNT - 1, test_crc);
-  
   if (prediction != true_labels[IMAGE_COUNT - 1]) {
       LOG_MID("[ERROR] Mismatch for image %u.\n\n", IMAGE_COUNT - 1);
       err_cnt++;
