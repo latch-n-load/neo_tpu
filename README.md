@@ -27,10 +27,9 @@ This project tightly couples an open-source **2×2 systolic-array Tensor Process
 5. [Hardware Implementation & Baseline Performance](#hardware-implementation--baseline-performance)
 6. [Automated Bitstream Fault-Injection Framework](#automated-bitstream-fault-injection-framework)
 7. [Comparative Reliability Results (CFS vs. AXI)](#comparative-reliability-results-cfs-vs-axi)
-8. [Repository Structure](#repository-structure)
-9. [Getting Started](#getting-started)
-10. [Future Roadmap](#future-roadmap)
-11. [Acknowledgments](#acknowledgments)
+8. [Getting Started](#getting-started)
+9. [Future Roadmap](#future-roadmap)
+10. [Acknowledgments](#acknowledgments)
 
 ---
 
