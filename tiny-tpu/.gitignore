@@ -4,4 +4,3 @@ results.xml
 /test/__pycache__/
 /.venv/
 /mnist_demo/artifacts/sim/*/work
-/tiny-tpu/ale_mnist/

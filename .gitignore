@@ -5,3 +5,4 @@
 *.ll
 *.ebc
 pynq-z2/fault_test/scripts/__pycache__
+/tiny-tpu/ale_mnist/
